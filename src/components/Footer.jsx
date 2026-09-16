@@ -1,4 +1,5 @@
 import "../styles/Footer.css";
+import { Link } from "react-router-dom";
 
 function Footer() {
   return (
@@ -31,9 +32,10 @@ function Footer() {
 
           <h3>Product</h3>
 
-          <a href="#features">Features</a>
-          <a href="#dashboard">Dashboard</a>
-          <a href="#how">How It Works</a>
+          <a href="/#features">Features</a>
+          <a href="/#dashboard">Dashboard</a>
+          <a href="/#how">How It Works</a>
+          <Link to="/blog">Blog</Link>
 
         </div>
 
@@ -41,9 +43,9 @@ function Footer() {
 
           <h3>Company</h3>
 
-          <a href="#">About</a>
-          <a href="#contact">Contact</a>
-          <a href="#">Privacy Policy</a>
+          <Link to="/about">About</Link>
+          <a href="/#contact">Contact</a>
+          <Link to="/privacy-policy">Privacy Policy</Link>
 
         </div>
 

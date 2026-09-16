@@ -20,7 +20,7 @@ function CTA() {
       </a>
 
       <p className="cta-note">
-        <strong>₹1,999 Executive Assessment</strong><br />
+        <strong>₹2,999 Executive Assessment</strong><br />
         100% adjusted against your Pilot or First Subscription.
       </p>
 

@@ -95,3 +95,20 @@
     transform:scale(1.1);
 
 }
+.video-box{
+    text-decoration:none;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.video-box:hover{
+    transform:translateY(-6px);
+    box-shadow:0 28px 70px rgba(0,0,0,.12);
+}
+
+.video-box p{
+    margin-top:22px;
+    font-size:18px;
+    font-weight:700;
+    color:#0F172A;
+}

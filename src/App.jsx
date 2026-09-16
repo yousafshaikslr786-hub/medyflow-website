@@ -1,28 +1,41 @@
 import "./App.css";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import AOS from "aos";
 import "aos/dist/aos.css";
 
-import { useState } from "react";
 import Loader from "./components/Loader";
-
-
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import Stats from "./components/Stats";
-import Features from "./components/Features";
-import Dashboard from "./components/Dashboard";
-import Demo from "./components/Demo";
-
-import HowItWorks from "./components/HowItWorks";
-import Why from "./components/Why";
-
-import Contact from "./components/Contact";
-import CTA from "./components/CTA";
 import Footer from "./components/Footer";
 
+import Home from "./pages/Home";
+import About from "./pages/About";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import NotFound from "./pages/NotFound";
+import Blog from "./pages/Blog";
+import BlogPost from "./pages/BlogPost";
 
+function ScrollAndAOS() {
+  const location = useLocation();
+
+  useEffect(() => {
+    // Re-scan the page for AOS elements whenever the route changes.
+    AOS.refreshHard();
+
+    if (location.hash) {
+      const el = document.querySelector(location.hash);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+    }
+
+    window.scrollTo(0, 0);
+  }, [location]);
+
+  return null;
+}
 
 function App() {
 
@@ -47,16 +60,16 @@ function App() {
   }
   return (
     <>
+      <ScrollAndAOS />
       <Navbar />
-      <Hero />
-      <Stats />
-      <Features />
-      <Dashboard />
-      <Demo />
-      <Why />
-      <HowItWorks />
-      <Contact />
-      <CTA />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
       <Footer />
     </>
   );

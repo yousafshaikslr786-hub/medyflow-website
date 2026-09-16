@@ -6,22 +6,20 @@ function Demo() {
 
       <span>LIVE DEMO</span>
 
-      <h2>Book a Hospital Executive Assessment</h2>
+      <h2>See MedYFlow AI In Action</h2>
 
       <p>
-        Experience how MedYFlow AI automates follow-ups,
-        predicts patient risk and recovers hospital revenue.
+        We're finishing a recorded walkthrough. In the meantime, book a
+        live session and we'll show you exactly how MedYFlow AI automates
+        follow-ups, predicts patient risk and recovers hospital revenue.
       </p>
 
-      <div className="video-box">
-
+      <a href="/#contact" className="video-box">
         <div className="play-button">
           ▶
         </div>
-
-        <p>Demo video coming soon</p>
-
-      </div>
+        <p>Request a Live Walkthrough</p>
+      </a>
 
     </section>
   );

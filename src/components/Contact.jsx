@@ -61,7 +61,7 @@ function Contact() {
 
             <div className="assessment-box">
             <h3>Executive Assessment</h3>
-            <h2>₹1,999</h2>
+            <h2>₹2,999</h2>
             <p> ✓ Credited 100% toward your Pilot or First Subscription.</p>
         </div>
 
@@ -73,7 +73,7 @@ function Contact() {
             </p>
 
             <p>
-            <FaEnvelope /> hello@medyflow.ai
+            <FaEnvelope /> <a href="mailto:hello@medyflowai.com">hello@medyflowai.com</a>
             </p>
 
             <p>
