@@ -1,38 +1,70 @@
+import { useEffect, useRef, useState } from "react";
 import "../styles/Stats.css";
-import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 
+function useCountUp(end, { duration = 2000, decimals = 0, active = false } = {}) {
+  const [value, setValue] = useState(0);
+  const startedRef = useRef(false);
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    if (!active || startedRef.current) return undefined;
+    startedRef.current = true;
+
+    const startTime = performance.now();
+
+    const tick = (now) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+      setValue(end * eased);
+
+      if (progress < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      } else {
+        setValue(end);
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [active, end, duration]);
+
+  return decimals > 0 ? value.toFixed(decimals) : Math.round(value);
+}
+
 function Stats() {
+  const { ref, inView } = useInView({
+    triggerOnce: true,
+    threshold: 0.3,
+  });
 
-    const { ref, inView } = useInView({
-      triggerOnce: true,
-    });
-
+  const successRate = useCountUp(95, { active: inView, duration: 2000 });
+  const revenueRecovery = useCountUp(2.8, { active: inView, duration: 2000, decimals: 1 });
+  const patientsManaged = useCountUp(12, { active: inView, duration: 2000 });
 
   return (
     <section
+       ref={ref}
        className="stats"
        data-aos="fade-up"
     >
 
       <div className="stat-card">
-        <h2>
-          {inView && <CountUp end={95} duration={2} />}%
-        </h2>
+        <h2>{successRate}%</h2>
         <p>Follow-up Success Rate</p>
       </div>
 
       <div className="stat-card">
-        <h2>
-            ₹{inView && <CountUp end={2.8} decimals={1} duration={2} />}Cr+
-        </h2>
+        <h2>₹{revenueRecovery}Cr+</h2>
         <p>Revenue Recovery</p>
       </div>
 
       <div className="stat-card">
-        <h2>
-            {inView && <CountUp end={12} duration={2} />}K+
-        </h2>
+        <h2>{patientsManaged}K+</h2>
         <p>Patients Managed</p>
       </div>
 
