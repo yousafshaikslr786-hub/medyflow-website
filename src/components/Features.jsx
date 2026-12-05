@@ -1,4 +1,5 @@
 import "../styles/Features.css";
+import BrowserBar from "./BrowserBar";
 
 function Features() {
   const features = [
@@ -47,6 +48,7 @@ function Features() {
             data-aos="zoom-in"
             data-aos-delay={index * 100}
           >
+            <BrowserBar />
             <img src={item.image} alt={item.title} />
             <h3>{item.title}</h3>
             <p>{item.text}</p>

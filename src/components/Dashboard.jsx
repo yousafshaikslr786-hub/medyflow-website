@@ -1,4 +1,5 @@
 import "../styles/Dashboard.css";
+import ScreenshotFrame from "./ScreenshotFrame";
 
 function Dashboard() {
   return (
@@ -43,7 +44,7 @@ function Dashboard() {
 
         <div className="dashboard-right">
 
-          <img
+          <ScreenshotFrame
             src="/hero-dashboard.png"
             alt="MedYFlow Dashboard"
           />

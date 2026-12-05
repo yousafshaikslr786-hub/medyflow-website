@@ -1,4 +1,5 @@
 import "../styles/Hero.css";
+import ScreenshotFrame from "./ScreenshotFrame";
 
 function Hero() {
   return (
@@ -49,7 +50,7 @@ function Hero() {
         data-aos="fade-left"
       >
 
-        <img
+        <ScreenshotFrame
           src="/hero-dashboard.png"
           alt="MedYFlow Dashboard"
         />
